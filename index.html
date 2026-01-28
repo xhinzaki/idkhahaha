@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>for you</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+  body { margin: 0; height: 100vh; background: #e8f0eb; color: #2f3e36; font-family: 'Quicksand', sans-serif; display: flex; justify-content: center; align-items: center; overflow: hidden; } .container { text-align: center; max-width: 600px; padding: 30px; background: rgba(255,255,255,0.65); border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); } h2 { font-weight: 600; } p { font-weight: 400; line-height: 1.7; margin-top: 15px; white-space: pre-line;
+  }
+    .fade {
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button {
+      margin: 12px 8px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 15px;
+      background: #9db8a0;
+      color: #ffffff;
+      transition: 0.3s ease;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    button:hover {
+      background: #8aa894;
+      transform: scale(1.05);
+    }
+
+    img {
+      width: 120px;
+      margin-top: 20px;
+    }
+
+    .hidden { display: none; }
+
+    #startBtn, #backBtn, #nextBtn, #endBtn {
+      display: none;
+    }
+
+    /* SONG DISPLAY */
+    #songScreen h2 { font-weight: 700; }   /* Title bold */
+    #songScreen p { font-weight: 400; font-size: 18px; margin: 10px 0; } /* Singer thin */
+    #songScreen img { width: 150px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- Background music -->
+  <audio id="bgMusic" src="music/song.mp3" loop></audio>
+
+  <!-- QUESTION SCREEN -->
+  <div class="container fade" id="question">
+    <h2>do you want to read this message?</h2>
+    <button onclick="yesChoice()">yes please</button>
+    <button onclick="noChoice()">no thanks</button>
+  </div>
+
+  <!-- RESPONSE SCREEN -->
+  <div class="container hidden" id="response">
+    <img id="sticker">
+    <h2 id="responseText" class="fade"></h2>
+    <button id="startBtn" onclick="startMessage()">start</button>
+    <button id="backBtn" onclick="goBack()">back</button>
+  </div>
+
+  <!-- MESSAGE SCREEN -->
+  <div class="container hidden" id="message">
+  
+  <p id="messageText"></p>
+    <button id="nextBtn" onclick="nextMessage()">next</button>
+    <button id="endBtn" onclick="showSong()">end</button>
+  </div>
+
+  <!-- SONG SCREEN -->
+  <div class="container hidden fade" id="songScreen">
+    <h2 id="songTitle">Can't Help Falling in Love</h2>
+    <p id="songSinger">Elvis Presley</p>
+    <img id="vinyl" src="vinyl.png" alt="Vinyl record">
+  </div>
+
+  <script>
+    const question = document.getElementById("question");
+    const response = document.getElementById("response");
+    const message = document.getElementById("message");
+    const sticker = document.getElementById("sticker");
+    const responseText = document.getElementById("responseText");
+    const startBtn = document.getElementById("startBtn");
+    const backBtn = document.getElementById("backBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const endBtn = document.getElementById("endBtn");
+    const messageText = document.getElementById("messageText");
+    const music = document.getElementById("bgMusic");
+    const songScreen = document.getElementById("songScreen");
+
+    let messageParts = [
+     
+      "happy valentine’s day!",
+      "i really hope your heart and mind are always happy and at peace. i know you’re capable of that because you’re such a sentimental person, and the way you see life, even when things get messy, is always positive. that’s something i’ve always admired about you,and it’s something i’ve learned from you too.",
+      "sometimes i really feel like God sent you into my life, even if i still don’t fully get why. you give me a kind of peace i’ve never really felt from the people around me, or from the environment i grew up in.",
+      "whenever i talk to you, everything feels lighter, like the weight in my chest slowly eases. it’s that kind of comfort that’s rare to find, and maybe that’s why i get scared sometimes.",
+      "i’m scared that by being distant or not saying enough, i might end up hurting you without meaning to.",
+      "it’s funny how i can say things to you that i’ve never said to anyone else. you make me feel safe enough to be honest and vulnerable, and that’s really rare.",
+      "minahal kasi kita, and even now minamahal padin kita. even if things get complicated or messy sometimes, i’ll always be grateful for everything you’ve given me just by being yourself.",
+      "totoo nga na ang sarap magmahal ng taong mahal ang sarili nila. because of you, i’ve slowly learned how to love myself more too, how to think positively, and how to notice the good things around me.",
+      "lately, i realized that ever since i met you, so many things in me have changed. i can’t even list them all, but i want you to know that you’re a huge reason why. somehow, you helped me find myself again, even from afar.",
+      "it’s wild to realize how much someone can affect you without even trying, just by being who they are. you’ve made me want to be better, to see life differently, and to appreciate myself more. and i don’t think i can ever fully thank you for that."
+    ];
+
+    let currentIndex = 0;
+
+    function yesChoice() {
+      question.classList.add("hidden");
+      response.classList.remove("hidden");
+
+      sticker.src = "images/flower.gif";
+      responseText.innerText = "haleeer, my fav thing to do anyway hahahahah. you'll like it (i hope)";
+
+      startBtn.style.display = "inline-block";
+      backBtn.style.display = "none";
+    }
+
+    function noChoice() {
+      question.classList.add("hidden");
+      response.classList.remove("hidden");
+
+      sticker.src = "images/happy.gif";
+      responseText.innerText = "promise you’ll like it";
+
+      startBtn.style.display = "none";
+      backBtn.style.display = "inline-block";
+    }
+
+    function goBack() {
+      response.classList.add("hidden");
+      question.classList.remove("hidden");
+    }
+
+    function fadeInMusic(audio, targetVolume=0.4, duration=2000) {
+      audio.volume = 0;
+      audio.play();
+      let step = targetVolume / (duration / 100);
+      let interval = setInterval(() => {
+        if (audio.volume < targetVolume) {
+          audio.volume = Math.min(audio.volume + step, targetVolume);
+        } else {
+          clearInterval(interval);
+        }
+      }, 100);
+    }
+
+    function startMessage() {
+      fadeInMusic(music, 0.4, 2000);
+
+      response.classList.add("hidden");
+      message.classList.remove("hidden");
+
+      currentIndex = 0;
+      messageText.innerText = messageParts[currentIndex];
+
+      messageText.classList.remove("fade");
+      void messageText.offsetWidth;
+      messageText.classList.add("fade");
+
+      nextBtn.style.display = "inline-block";
+      endBtn.style.display = "none";
+    }
+
+    function nextMessage() {
+      currentIndex++;
+      if(currentIndex < messageParts.length - 1){
+        messageText.innerText = messageParts[currentIndex];
+
+        messageText.classList.remove("fade");
+        void messageText.offsetWidth;
+        messageText.classList.add("fade");
+
+      } else {
+        // Last slide: show END button instead of NEXT
+        nextBtn.style.display = "none";
+        endBtn.style.display = "inline-block";
+
+        messageText.innerText = messageParts[currentIndex];
+
+        messageText.classList.remove("fade");
+        void messageText.offsetWidth;
+        messageText.classList.add("fade");
+      }
+    }
+
+    function showSong() {
+      message.classList.add("hidden");
+      songScreen.classList.remove("hidden");
+      // Play music automatically
+      music.play();
+    }
+  </script>
+
+</body>
+</html>
